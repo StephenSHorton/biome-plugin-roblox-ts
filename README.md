@@ -1,4 +1,4 @@
-![cover](/cover.png)
+![cover](/cover.jpg)
 
 # @rbxts/biome-plugin-roblox-ts
 
