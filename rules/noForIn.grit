@@ -1,8 +1,8 @@
 language js;
 
-JsForInStatement() as $match where {
+JsForInStatement() as $stmt where {
     register_diagnostic(
-        span = $match,
+        span = $stmt,
         message = "For-in loops are forbidden because it always types the iterator variable as `string`. Use for-of or array.forEach instead."
     )
 }

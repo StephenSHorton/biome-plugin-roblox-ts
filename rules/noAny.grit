@@ -1,0 +1,14 @@
+language js;
+
+// Port of eslint-plugin-roblox-ts/no-any.
+// `keyof any` is allowed (same exception as ESLint).
+
+TsAnyType() as $any where {
+    not $any <: within `keyof any`,
+    register_diagnostic(
+        span = $any,
+        message = "Type 'any' is not supported in roblox-ts.",
+        fix_kind = "safe"
+    ),
+    $any => `unknown`
+}

@@ -1,8 +1,0 @@
-language js;
-
-TsEnumDeclaration() as $match where {
-    register_diagnostic(
-        span = $match,
-        message = "Enum merging is not supported!"
-    )
-}

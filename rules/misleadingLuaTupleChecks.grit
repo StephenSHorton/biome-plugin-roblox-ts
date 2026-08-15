@@ -1,0 +1,11 @@
+language js;
+
+// Syntactic subset of eslint-plugin-roblox-ts/misleading-lua-tuple-checks.
+
+if_statement($condition, $consequence) where {
+    $condition <: `$x as LuaTuple<$t>`,
+    register_diagnostic(
+        span = $condition,
+        message = "Unexpected LuaTuple in conditional expression. Add [0]."
+    )
+}

@@ -1,17 +1,28 @@
 language js;
 
-// This rule would require TypeScript type checking to fully implement.
-// The ESLint version checks if .length is accessed on strings/arrays
-// and .size on Map/Set/WeakMap/WeakSet, then suggests .size() method instead.
-// GritQL cannot access TypeScript type information.
+// Syntactic subset of eslint-plugin-roblox-ts/size-method.
+// ESLint only rewrites .length on strings/arrays and .size on Map/Set.
+// Without types this can false-positive on custom objects.
 
-// Partial implementation: catches common .length property access patterns.
-// This will have false positives on non-Roblox types but covers the common case.
-
-`$obj.length` where {
-    register_diagnostic(
-        span = $match,
-        severity = "warn",
-        message = "Use the .size() method instead of .length for Roblox compatibility. Note: this rule cannot verify types and may produce false positives."
-    )
+or {
+    `$obj.length` as $access where {
+        not $access <: within `$obj.length($args)`,
+        register_diagnostic(
+            span = $access,
+            message = "Use .size() instead of .length or .size property for Roblox compatibility.",
+            severity = "warn",
+            fix_kind = "unsafe"
+        ),
+        $access => `$obj.size()`
+    },
+    `$obj.size` as $access where {
+        not $access <: within `$obj.size($args)`,
+        register_diagnostic(
+            span = $access,
+            message = "Use .size() instead of .length or .size property for Roblox compatibility.",
+            severity = "warn",
+            fix_kind = "unsafe"
+        ),
+        $access => `$obj.size()`
+    }
 }

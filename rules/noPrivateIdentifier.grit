@@ -1,8 +1,8 @@
 language js;
 
-JsPrivateClassMemberName() as $match where {
+JsPrivateClassMemberName() as $name where {
     register_diagnostic(
-        span = $match,
-        message = "Private identifiers are not supported!"
+        span = $name,
+        message = "Private identifiers (`#`) are not supported in roblox-ts. Use the 'private' access modifier instead."
     )
 }

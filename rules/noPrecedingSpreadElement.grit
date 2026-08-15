@@ -1,8 +1,11 @@
 language js;
 
-`$fn(...$args, $after)` where {
+or {
+    `$fn($before, ...$spread, $after)` as $call,
+    `new $fn($before, ...$spread, $after)` as $call
+} where {
     register_diagnostic(
-        span = $match,
+        span = $call,
         message = "Spread element must come last in a list of arguments!"
     )
 }

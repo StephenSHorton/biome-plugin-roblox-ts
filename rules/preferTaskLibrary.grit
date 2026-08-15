@@ -1,8 +1,28 @@
 language js;
 
-`coroutine.$method($args)` where {
-    register_diagnostic(
-        span = $match,
-        message = "Use task library instead of coroutine for better performance!"
-    )
+or {
+    `wait($args)` as $call where {
+        register_diagnostic(
+            span = $call,
+            message = "Use task.wait() instead of wait() for better performance.",
+            fix_kind = "safe"
+        ),
+        $call => `task.wait($args)`
+    },
+    `delay($args)` as $call where {
+        register_diagnostic(
+            span = $call,
+            message = "Use task.delay() instead of delay() for better performance.",
+            fix_kind = "safe"
+        ),
+        $call => `task.delay($args)`
+    },
+    `spawn($args)` as $call where {
+        register_diagnostic(
+            span = $call,
+            message = "Use task.spawn() instead of spawn() for better performance.",
+            fix_kind = "safe"
+        ),
+        $call => `task.spawn($args)`
+    }
 }

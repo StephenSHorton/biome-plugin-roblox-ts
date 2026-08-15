@@ -1,8 +1,14 @@
 language js;
 
-JsLabeledStatement(body = JsExpressionStatement(expression = JsCallExpression())) as $match where {
+// `foo:bar()` parses as a labeled statement. Real labels usually have a
+// statement that is not a bare identifier call (`loop: for`, `example: console.log()`).
+
+or {
+    JsLabeledStatement(body = JsExpressionStatement(expression = JsCallExpression(callee = JsIdentifierExpression()))) as $stmt,
+    JsLabeledStatement(body = JsExpressionStatement(expression = JsStaticMemberExpression())) as $stmt
+} where {
     register_diagnostic(
-        span = $match,
-        message = "Use `.` instead of `:` for method calls. Implicit self is not supported in roblox-ts."
+        span = $stmt,
+        message = "Enforce the use of `.` instead of `:` for method calls"
     )
 }

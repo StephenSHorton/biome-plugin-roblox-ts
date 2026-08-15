@@ -1,8 +1,22 @@
 language js;
 
-`pairs($arg)` where {
-    register_diagnostic(
-        span = $match,
-        message = "Do not use Array<T> with pairs(). Key values will not be shifted from 1-indexed to 0-indexed."
-    )
+// Syntactic subset of eslint-plugin-roblox-ts/no-array-pairs.
+// ESLint only flags pairs()/ipairs() when the argument is an Array type.
+// Without types we only flag array-literal arguments.
+
+or {
+    `pairs($arg)` as $call where {
+        $arg <: `[$items]`,
+        register_diagnostic(
+            span = $call,
+            message = "Do not use Array<T> with pairs(). Key values will not be shifted from 1-indexed to 0-indexed."
+        )
+    },
+    `ipairs($arg)` as $call where {
+        $arg <: `[$items]`,
+        register_diagnostic(
+            span = $call,
+            message = "Do not use Array<T> with ipairs(). Key values will not be shifted from 1-indexed to 0-indexed."
+        )
+    }
 }

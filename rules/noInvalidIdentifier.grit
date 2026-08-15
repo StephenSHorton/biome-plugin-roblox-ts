@@ -1,23 +1,35 @@
 language js;
 
-// Comprehensive check for Luau reserved keywords used as identifiers.
-// These are all Luau reserved words that are valid JavaScript identifiers
-// (JS reserved words like `break`, `for`, `if`, etc. are already caught by the parser).
+// Port of eslint-plugin-roblox-ts/no-invalid-identifier.
+// Only bindings are flagged (not member access like `obj.and`).
 
 or {
-    `and`,
-    `elseif`,
-    `end`,
-    `local`,
-    `nil`,
-    `not`,
-    `or`,
-    `repeat`,
-    `then`,
-    `until`
-} where {
-    register_diagnostic(
-        span = $match,
-        message = "Avoid using this identifier, as it is a reserved keyword in Luau."
-    )
+    JsIdentifierBinding() as $id where {
+        $id <: or { `and`, `elseif`, `end`, `local`, `nil`, `not`, `or`, `repeat`, `then`, `until` },
+        register_diagnostic(
+            span = $id,
+            message = "Avoid using this identifier, as it is a reserved keyword in Luau."
+        )
+    },
+    TsIdentifierBinding() as $id where {
+        $id <: or { `and`, `elseif`, `end`, `local`, `nil`, `not`, `or`, `repeat`, `then`, `until` },
+        register_diagnostic(
+            span = $id,
+            message = "Avoid using this identifier, as it is a reserved keyword in Luau."
+        )
+    },
+    JsIdentifierBinding() as $id where {
+        $id <: or { `error`, `next`, `pairs`, `ipairs`, `setmetatable`, `getmetatable`, `require`, `select`, `self`, `super`, `unpack`, `typeof`, `_G`, `TS`, `exports`, `script`, `game`, `assert`, `bit32`, `tostring` },
+        register_diagnostic(
+            span = $id,
+            message = "Avoid using this identifier, as it is reserved for usage by the roblox-ts compiler."
+        )
+    },
+    JsIdentifierBinding() as $id where {
+        $id <: r"\$",
+        register_diagnostic(
+            span = $id,
+            message = "Identifier contains invalid characters. Only letters, digits, and underscores are allowed."
+        )
+    }
 }

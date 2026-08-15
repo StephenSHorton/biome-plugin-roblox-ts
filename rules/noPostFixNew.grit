@@ -1,0 +1,46 @@
+language js;
+
+// Approximation of eslint-plugin-roblox-ts/no-post-fix-new.
+// ESLint uses types. We flag `Name.new()` except known Roblox APIs.
+
+`$name.new($args)` as $call where {
+    not $name <: or {
+        `Instance`,
+        `Color3`,
+        `ColorSequence`,
+        `ColorSequenceKeypoint`,
+        `NumberSequence`,
+        `NumberSequenceKeypoint`,
+        `NumberRange`,
+        `Rect`,
+        `Region3`,
+        `Region3int16`,
+        `Ray`,
+        `RaycastParams`,
+        `OverlapParams`,
+        `TweenInfo`,
+        `Random`,
+        `DateTime`,
+        `PathWaypoint`,
+        `PhysicalProperties`,
+        `Faces`,
+        `Axes`,
+        `Font`,
+        `CFrame`,
+        `Vector2`,
+        `Vector2int16`,
+        `Vector3`,
+        `Vector3int16`,
+        `UDim`,
+        `UDim2`,
+        `BrickColor`,
+        `DockWidgetPluginGuiInfo`,
+        `CatalogSearchParams`
+    },
+    register_diagnostic(
+        span = $call,
+        message = "Calling .new() on objects without a .new() method is probably a mistake. Use `new X()` instead.",
+        fix_kind = "unsafe"
+    ),
+    $call => `new $name($args)`
+}

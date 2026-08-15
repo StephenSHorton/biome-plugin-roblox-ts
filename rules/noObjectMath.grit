@@ -1,8 +1,47 @@
 language js;
 
-`$left + $right` where {
-    register_diagnostic(
-        span = $match,
-        message = "Do not use `+` use .add() instead."
-    )
+// Syntactic subset of eslint-plugin-roblox-ts/no-object-math.
+// ESLint uses types. We flag operators on `new Vector3(...)` and statics.
+
+or {
+    `new Vector3($args) + $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'+' is not supported for Roblox DataType math operations. Use .add() instead.", fix_kind = "unsafe"),
+        $expr => `new Vector3($args).add($right)`
+    },
+    `new Vector3($args) - $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'-' is not supported for Roblox DataType math operations. Use .sub() instead.", fix_kind = "unsafe"),
+        $expr => `new Vector3($args).sub($right)`
+    },
+    `new Vector3($args) * $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'*' is not supported for Roblox DataType math operations. Use .mul() instead.", fix_kind = "unsafe"),
+        $expr => `new Vector3($args).mul($right)`
+    },
+    `new Vector3($args) / $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'/' is not supported for Roblox DataType math operations. Use .div() instead.", fix_kind = "unsafe"),
+        $expr => `new Vector3($args).div($right)`
+    },
+    `new Vector2($args) + $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'+' is not supported for Roblox DataType math operations. Use .add() instead.", fix_kind = "unsafe"),
+        $expr => `new Vector2($args).add($right)`
+    },
+    `new CFrame($args) + $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'+' is not supported for Roblox DataType math operations. Use .add() instead.", fix_kind = "unsafe"),
+        $expr => `new CFrame($args).add($right)`
+    },
+    `new UDim2($args) + $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'+' is not supported for Roblox DataType math operations. Use .add() instead.", fix_kind = "unsafe"),
+        $expr => `new UDim2($args).add($right)`
+    },
+    `Vector3.$member + $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'+' is not supported for Roblox DataType math operations. Use .add() instead.", fix_kind = "unsafe"),
+        $expr => `Vector3.$member.add($right)`
+    },
+    `Vector2.$member + $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'+' is not supported for Roblox DataType math operations. Use .add() instead.", fix_kind = "unsafe"),
+        $expr => `Vector2.$member.add($right)`
+    },
+    `CFrame.$member + $right` as $expr where {
+        register_diagnostic(span = $expr, message = "'+' is not supported for Roblox DataType math operations. Use .add() instead.", fix_kind = "unsafe"),
+        $expr => `CFrame.$member.add($right)`
+    }
 }

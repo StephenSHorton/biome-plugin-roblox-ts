@@ -1,8 +1,8 @@
 language js;
 
-`function $name($args) { $body }` where {
+JsFunctionExpression(id = JsIdentifierBinding()) as $fn where {
     register_diagnostic(
-        span = $match,
+        span = $fn,
         message = "Function expression names are not supported!"
     )
 }

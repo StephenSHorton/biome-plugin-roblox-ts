@@ -1,0 +1,8 @@
+language js;
+
+`typeof $arg` as $expr where {
+    register_diagnostic(
+        span = $expr,
+        message = "'typeof' operator is not supported! Use `typeIs(value, type)` or `typeOf(value)` instead."
+    )
+}

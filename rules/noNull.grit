@@ -1,8 +1,13 @@
 language js;
 
-`null` where {
+or {
+    JsNullLiteralExpression() as $n,
+    TsNullLiteralType() as $n
+} where {
     register_diagnostic(
-        span = $match,
-        message = "Do not use null. Use undefined instead"
-    )
+        span = $n,
+        message = "Usage of 'null' is not allowed. Use 'undefined' instead.",
+        fix_kind = "safe"
+    ),
+    $n => `undefined`
 }

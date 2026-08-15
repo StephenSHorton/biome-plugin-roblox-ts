@@ -1,0 +1,40 @@
+language js;
+
+// Port of eslint-plugin-roblox-ts/no-user-defined-lua-tuple.
+// `declare` contexts are left alone via a coarse `declare` ancestor check.
+
+or {
+    TsReferenceType(name = $name) as $ref where {
+        $name <: r"LuaTuple",
+        not $ref <: within TsDeclareFunctionDeclaration(),
+        not $ref <: within TsDeclareStatement(),
+        not $ref <: within TsInterfaceDeclaration(),
+        register_diagnostic(
+            span = $name,
+            message = "Disallow usage of the LuaTuple type keyword",
+            fix_kind = "unsafe"
+        )
+    },
+    TsTypeAliasDeclaration(binding_identifier = $id) where {
+        $id <: r"LuaTuple",
+        register_diagnostic(
+            span = $id,
+            message = "Disallow usage of the LuaTuple type keyword"
+        )
+    },
+    TsInterfaceDeclaration(id = $id) where {
+        $id <: r"LuaTuple",
+        register_diagnostic(
+            span = $id,
+            message = "Disallow usage of the LuaTuple type keyword"
+        )
+    },
+    JsCallExpression(callee = JsIdentifierExpression(name = $name)) as $call where {
+        $name <: r"\$tuple",
+        register_diagnostic(
+            span = $call,
+            message = "Disallow usage of the $tuple(...) call",
+            fix_kind = "unsafe"
+        )
+    }
+}

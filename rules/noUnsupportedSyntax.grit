@@ -1,0 +1,56 @@
+language js;
+
+// Port of eslint-plugin-roblox-ts/no-unsupported-syntax.
+
+or {
+    JsIdentifierExpression() as $id where {
+        $id <: `globalThis`,
+        register_diagnostic(
+            span = $id,
+            message = "`globalThis` is not supported in roblox-ts."
+        )
+    },
+    JsLabeledStatement() as $stmt where {
+        register_diagnostic(
+            span = $stmt,
+            message = "`label` is not supported in roblox-ts."
+        )
+    },
+    JsStaticMemberExpression(member = $member) as $expr where {
+        $member <: `prototype`,
+        register_diagnostic(
+            span = $member,
+            message = "`.prototype` is not supported in roblox-ts."
+        )
+    },
+    JsRegexLiteralExpression() as $re where {
+        register_diagnostic(
+            span = $re,
+            message = "Regex literals are not supported in roblox-ts"
+        )
+    },
+    JsArrayBindingPatternRestElement() as $rest where {
+        register_diagnostic(
+            span = $rest,
+            message = "Operator `...` is not supported for destructuring!"
+        )
+    },
+    JsObjectBindingPatternRest() as $rest where {
+        register_diagnostic(
+            span = $rest,
+            message = "Operator `...` is not supported for destructuring!"
+        )
+    },
+    JsArrayAssignmentPatternRestElement() as $rest where {
+        register_diagnostic(
+            span = $rest,
+            message = "Operator `...` is not supported for destructuring!"
+        )
+    },
+    JsObjectAssignmentPatternRest() as $rest where {
+        register_diagnostic(
+            span = $rest,
+            message = "Operator `...` is not supported for destructuring!"
+        )
+    }
+}

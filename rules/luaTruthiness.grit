@@ -1,11 +1,42 @@
 language js;
 
-// Workaround: code patterns like `if ("")` don't fire in plugins,
-// but the if_statement() node type does.
-if_statement($condition, $consequence) where {
-    $condition <: `""`,
-    register_diagnostic(
-        span = $condition,
-        message = "Empty string is falsy in TS. If intentional, disable this rule."
-    )
+// Syntactic subset of eslint-plugin-roblox-ts/lua-truthiness.
+// `if (0)`-style snippets do not fire as plugins; `if_statement()` does.
+
+or {
+    if_statement($condition, $consequence) where {
+        $condition <: `0`,
+        register_diagnostic(
+            span = $condition,
+            message = "0, NaN, and \"\" are falsy in TS. If intentional, disable this plugin with `// biome-ignore lint/plugin/luaTruthiness: reason`."
+        )
+    },
+    if_statement($condition, $consequence) where {
+        $condition <: `""`,
+        register_diagnostic(
+            span = $condition,
+            message = "0, NaN, and \"\" are falsy in TS. If intentional, disable this plugin with `// biome-ignore lint/plugin/luaTruthiness: reason`."
+        )
+    },
+    if_statement($condition, $consequence) where {
+        $condition <: `NaN`,
+        register_diagnostic(
+            span = $condition,
+            message = "0, NaN, and \"\" are falsy in TS. If intentional, disable this plugin with `// biome-ignore lint/plugin/luaTruthiness: reason`."
+        )
+    },
+    if_statement($condition, $consequence) where {
+        $condition <: `!0`,
+        register_diagnostic(
+            span = $condition,
+            message = "0, NaN, and \"\" are falsy in TS. If intentional, disable this plugin with `// biome-ignore lint/plugin/luaTruthiness: reason`."
+        )
+    },
+    if_statement($condition, $consequence) where {
+        $condition <: `!""`,
+        register_diagnostic(
+            span = $condition,
+            message = "0, NaN, and \"\" are falsy in TS. If intentional, disable this plugin with `// biome-ignore lint/plugin/luaTruthiness: reason`."
+        )
+    }
 }
