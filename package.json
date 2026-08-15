@@ -1,6 +1,6 @@
 {
 	"name": "@rbxts/biome-plugin-roblox-ts",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Biome GritQL port of eslint-plugin-roblox-ts",
 	"type": "module",
 	"keywords": [
