@@ -5,6 +5,7 @@
 	"type": "module",
 	"keywords": [
 		"biome",
+		"biome-plugin",
 		"eslint",
 		"roblox-ts",
 		"linter",
